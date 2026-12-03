@@ -59,7 +59,7 @@ def audit_claim_evidence(tex_path: str, verif_json: str, lean_path: str) -> list
         "missing": missing_decls,
     })
 
-    # 3. Anti-overclaim & attribution honesty check
+    # 3. Anti-overclaim & attribution honesty check + 8-author roster check
     honest_scope = (
         ("Qixian Zhao" in tex)
         and ("Leonid Positselski" in tex)
@@ -69,6 +69,18 @@ def audit_claim_evidence(tex_path: str, verif_json: str, lean_path: str) -> list
     checks.append({
         "check": "Attribution & scope honesty: credits Positselski, Qixian Zhao, @Aryan-Poonacha, and notes infinite-dimensional scope",
         "pass": honest_scope,
+    })
+
+    expected_orcids = [
+        "0009-0004-8721-354X", "0009-0002-6149-1264", "0009-0002-3372-995X",
+        "0009-0004-0913-7297", "0009-0001-2046-7703", "0009-0001-8935-8572",
+        "0009-0003-8860-3972", "0009-0003-7762-847X",
+    ]
+    missing_orcids = [o for o in expected_orcids if o not in tex]
+    checks.append({
+        "check": "Locked 8-author ORCID roster present in main.tex (including zorda)",
+        "pass": len(missing_orcids) == 0 and ("zorda" in tex),
+        "missing": missing_orcids,
     })
 
     # 4. LaTeX typography audit (zero severe overfull hbox > 10pt, zero undefined refs/citations)

@@ -62,6 +62,11 @@
       "pass": true
     },
     {
+      "check": "Locked 8-author ORCID roster present in main.tex (including zorda)",
+      "pass": true,
+      "missing": []
+    },
+    {
       "check": "LaTeX zero severe Overfull hbox (>10pt)",
       "pass": true,
       "hits": []
@@ -113,7 +118,7 @@
           "Zero secrets/tokens detected": true
         },
         "secret_hits": [],
-        "total_bytes": 5141851
+        "total_bytes": 5144238
       }
     }
   }
